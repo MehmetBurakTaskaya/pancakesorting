@@ -18,6 +18,7 @@ I came across the pancake problem in a short video: ten numbered pancakes, a cou
 - **Burnt pancakes.** The version from the 1979 paper: each pancake has a burnt side, a flip also turns every pancake in the block upside down, and a stack is sorted only when every burnt side faces down.
 - **Three ways to flip the same stack.** Your starting stack handed to the simple method, a greedy method and the search for the fewest flips, flipped side by side in step. Under them, a chart of the average number of flips each method needs, filled in by a background thread from random stacks of 3 to 19 pancakes (2 to 12 burnt), with the gap count for comparison.
 - **Every stack, counted.** A breadth-first search over every stack of up to ten pancakes (eight burnt): how many need each number of flips, the average, how often the gap count is exactly right, and a few of the hardest stacks, each one click away from the stack at the top.
+- **More pancakes, more flips.** The fewest flips against the number of pancakes, from one to twenty: the middle 80% of stacks, the average and the worst stack of each size. Up to ten every stack is counted; from eleven to twenty, 2,000 random stacks of each size are solved exactly (`npm run growth`).
 - **A hundred pancakes: nobody knows.** The pancake numbers that are known (up to 19), the published upper and lower bounds up to 100, and a slider that says, for any number of pancakes, what is known and what is not.
 
 ![The race on the page's first stack, dark theme: the simple method, the greedy method and the search flip their own copies of the same stack, and finish after 17, 11 and 10 flips](docs/media/race.gif)
@@ -80,7 +81,11 @@ From `npm run measure` and the census. Random stacks are the page's own stack nu
 4. **On the hardest stacks neither shortcut is reliable.** For the hardest stack `1 2 6 4 8 3 10 5 9 7` the simple method needs 11 flips, as few as possible, and the greedy method 12. For `1 2 5 8 3 10 7 4 9 6` it is the other way round: 16 for the simple method, 13 for the greedy one, 11 for a shortest solution.
 5. **Burnt stacks are much harder, and the hardest is the tidiest.** For six, seven and eight burnt pancakes the single hardest stack is the sorted one with every burnt side up: 12, 14 and 15 flips. Eight burnt pancakes can need 15 flips against 9 unburnt. The gap count is a weak guide here: exactly right for 1.1% of burnt stacks of eight, and on 2,000 random burnt stacks of ten the shortest solutions averaged 12.27 flips against 9.50 gaps.
 6. **The search is quick, except where the gaps say little.** On random stacks of twenty it looked at a median of 255 positions (99th percentile 6,135, at most 21,873); on random burnt stacks of ten, a median of 607 and at most 79,514. The burnt stacks with every burnt side up are the exception: they have a single gap, at the plate, and need many flips. Nine pancakes all burnt side up take 7.3 million positions to solve (17 flips), ten take 17 million (18 flips), and twelve run past the fifty-million budget.
-7. **The page's first stack** (no. 42, `8 5 3 10 6 7 9 1 4 2`) has nine gaps; the simple method needs 17 flips, the greedy one 11 and a shortest solution 10.
+7. **Every extra pancake costs about one flip.** The average of the fewest flips rises by 1.01 per pancake, from 3.54 at five pancakes to 18.71 at twenty, and from four pancakes on the median is exactly the number of pancakes minus one. The worst stack pulls away slowly: 2.3 flips above the average at ten pancakes, 4.3 at nineteen. Random stacks almost never find it: the hardest of 2,000 random stacks of twenty needed 21 flips, where the worst needs at least 22.
+
+   ![The fewest flips against the number of pancakes, 1 to 20, light theme: the band of the middle 80% of stacks and the average rise by about one flip per pancake, the worst stack, in red dots, a little faster, with a question mark at twenty](docs/media/growth-light.png)
+
+8. **The page's first stack** (no. 42, `8 5 3 10 6 7 9 1 4 2`) has nine gaps; the simple method needs 17 flips, the greedy one 11 and a shortest solution 10.
 
 ![The census for ten pancakes in the light theme: a histogram of how many stacks need each number of flips, from 1 stack needing none to 73,232 needing eleven, with the average at 8.68](docs/media/census-light.png)
 
@@ -130,6 +135,7 @@ npm test           # every stack of seven checked against a plain search, and mo
 npm run lint
 npm run build      # production build in dist/
 npm run census     # rebuild src/data/census.json (about a minute)
+npm run growth     # rebuild src/data/growth.json: fewest flips, 1 to 20 pancakes (seconds)
 npm run measure    # the figures quoted above
 npm run capture    # re-record the media (needs Chrome and ffmpeg)
 ```

@@ -27,6 +27,7 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "census": "tsx scripts/census.ts",
+    "growth": "tsx scripts/growth.ts",
     "measure": "tsx scripts/measure.ts",
     "capture": "node scripts/capture.mjs"
   },

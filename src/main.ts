@@ -15,6 +15,7 @@ import {
   readoutHtml,
 } from './ui/censusview';
 import { int, plural } from './ui/format';
+import { drawGrowth, growthNote } from './ui/growthview';
 import { bandY } from './ui/pancakes';
 import { Race } from './ui/raceview';
 import { StackCanvas } from './ui/stackcanvas';
@@ -534,6 +535,11 @@ function renderCensus(): void {
   }
 }
 
+function renderGrowth(): void {
+  drawGrowth($<HTMLCanvasElement>('growth-canvas'), palette);
+  $('growth-note').textContent = growthNote();
+}
+
 function renderBounds(): void {
   $('bounds-n-value').textContent = String(boundsN);
   $('bounds-line').innerHTML = boundsLine(boundsN);
@@ -730,6 +736,7 @@ function redrawAll(): void {
   race.setPalette(palette);
   renderAverages();
   renderCensus();
+  renderGrowth();
   renderBounds();
 }
 
@@ -741,6 +748,7 @@ new ResizeObserver(() => {
     race.redraw();
     renderAverages();
     renderCensus();
+    renderGrowth();
     renderBounds();
   });
 }).observe(document.querySelector('.layout')!);
@@ -754,6 +762,7 @@ Object.assign(window, {
 readQuery();
 censusN = censusMax(game.burnt);
 renderCensus();
+renderGrowth();
 renderBounds();
 startAverages();
 document.fonts?.ready.then(redrawAll);

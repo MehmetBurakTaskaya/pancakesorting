@@ -827,6 +827,7 @@ body:not(.is-burnt) .burnt-only {
 
 .averages canvas,
 .census-chart canvas,
+#growth-canvas,
 #bounds-canvas {
   border-radius: 0.25rem;
   background: var(--surface);
@@ -894,6 +895,17 @@ body:not(.is-burnt) .burnt-only {
   font-size: var(--small);
   font-weight: 650;
   letter-spacing: 0.02em;
+}
+
+/* The growth chart */
+
+#growth-canvas {
+  max-width: 62rem;
+  margin-top: 1.25rem;
+}
+
+#growth .chart-note {
+  max-width: 52rem;
 }
 
 /* The bounds */

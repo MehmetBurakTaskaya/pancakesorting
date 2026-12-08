@@ -18,6 +18,7 @@ Krep problemine kısa bir videoda rastladım: numaralı on krep, "en az 9" yazan
 - **Yanık krepler.** 1979 makalesindeki sürüm: her krebin yanık bir yüzü vardır, bir çevirme bloktaki her krebi de baş aşağı çevirir ve yığın ancak bütün yanık yüzler aşağıya baktığında dizilmiş sayılır.
 - **Aynı yığını çevirmenin üç yolu.** Başlangıç yığınınız basit yönteme, açgözlü bir yönteme ve en az çevirmeyi bulan aramaya verilir; üçü kendi kopyalarını yan yana, aynı adımda çevirir. Altında, her yöntemin ortalama kaç çevirme gerektirdiğini gösteren bir grafik var: arka plandaki bir iş parçacığı onu 3 ile 19 krep (yanıkta 2 ile 12) arasındaki rastgele yığınlarla doldurur; karşılaştırma için boşluk sayısı da çizilir.
 - **Bütün yığınlar, tek tek sayılmış.** On krebe kadar (yanıkta sekiz) her yığın üzerinde genişlik öncelikli arama: kaç yığının kaç çevirme gerektirdiği, ortalama, boşluk sayısının ne sıklıkla tam tuttuğu ve en zor yığınlardan birkaçı; her biri en üstteki yığına bir tık uzaklıkta.
+- **Daha çok krep, daha çok çevirme.** Krep sayısına karşı en az çevirme, birden yirmiye: yığınların ortadaki %80'i, ortalama ve her boyun en kötü yığını. Ona kadar her yığın sayılır; on birden yirmiye her boy için 2.000 rastgele yığın kesin olarak çözülür (`npm run growth`).
 - **Yüz krep: kimse bilmiyor.** Bilinen krep sayıları (19'a kadar), 100'e kadar yayımlanmış üst ve alt sınırlar ve herhangi bir krep sayısı için neyin bilinip neyin bilinmediğini söyleyen bir kaydırıcı.
 
 ![Sayfanın ilk yığınında yarış, koyu tema: basit yöntem, açgözlü yöntem ve arama aynı yığının kendi kopyalarını çeviriyor ve 17, 11 ve 10 çevirmede bitiriyor](docs/media/race.gif)
@@ -80,7 +81,11 @@ Biyologlar yanık sürümü, işaretli permütasyonları ters çevirmelerle sır
 4. **En zor yığınlarda iki kısa yoldan hiçbiri güvenilir değil.** En zor yığın `1 2 6 4 8 3 10 5 9 7` için basit yöntem 11 çevirme ister, yani mümkün olan en az, açgözlü yöntem ise 12. `1 2 5 8 3 10 7 4 9 6` için durum tersine döner: basit yöntem 16, açgözlü 13, en kısa çözüm 11.
 5. **Yanık yığınlar çok daha zor, en zoru da en derli toplu olanı.** Altı, yedi ve sekiz yanık krep için tek en zor yığın, bütün yanık yüzleri yukarı bakan dizilmiş yığındır: 12, 14 ve 15 çevirme. Sekiz yanık krep 15 çevirme isteyebilir; yanık olmayan sekiz krep ise 9. Burada boşluk sayısı zayıf bir rehberdir: sekizlik yanık yığınların yalnızca %1,1'inde tam tutar, 2.000 rastgele onluk yanık yığında da en kısa çözümler ortalama 12,27 çevirme tuttu, boşluklar 9,50.
 6. **Arama hızlıdır, boşlukların az şey söylediği yerler hariç.** Rastgele yirmilik yığınlarda medyan 255 konuma baktı (99. yüzdelik 6.135, en fazla 21.873); rastgele onluk yanık yığınlarda medyan 607, en fazla 79.514. İstisna, bütün yanık yüzleri yukarı bakan yanık yığınlar: tek boşlukları tabaktadır ve çok çevirme isterler. Hepsi yanık yüzü yukarı dokuz krep 7,3 milyon konumda çözülür (17 çevirme), on krep 17 milyonda (18 çevirme), on iki ise elli milyonluk bütçeyi aşar.
-7. **Sayfanın ilk yığını** (42 numara, `8 5 3 10 6 7 9 1 4 2`) dokuz boşluk içerir; basit yöntem 17 çevirme ister, açgözlü 11, en kısa çözüm 10.
+7. **Her ek krep yaklaşık bir çevirmeye mal olur.** En az çevirmenin ortalaması krep başına 1,01 artar, beş krepte 3,54'ten yirmi krepte 18,71'e; dört krepten itibaren medyan da tam olarak krep sayısının bir eksiğidir. En kötü yığın yavaşça uzaklaşır: on krepte ortalamanın 2,3 çevirme üstünde, on dokuzda 4,3. Rastgele yığınlar onu neredeyse hiç bulmaz: 2.000 rastgele yirmilik yığının en zoru 21 çevirme istedi, oysa en kötüsü en az 22 ister.
+
+   ![Açık temada krep sayısına karşı en az çevirme, 1'den 20'ye: yığınların ortadaki %80'inin şeridi ve ortalama krep başına yaklaşık bir çevirme yükselir, kırmızı noktalarla en kötü yığın biraz daha hızlı; yirmide bir soru işareti](docs/media/growth-light.png)
+
+8. **Sayfanın ilk yığını** (42 numara, `8 5 3 10 6 7 9 1 4 2`) dokuz boşluk içerir; basit yöntem 17 çevirme ister, açgözlü 11, en kısa çözüm 10.
 
 ![Açık temada on krep için sayım: hiç çevirme istemeyen 1 yığından on bir çevirme isteyen 73.232 yığına kadar her çevirme sayısına kaç yığın düştüğünü gösteren histogram; ortalama 8,68](docs/media/census-light.png)
 
@@ -130,6 +135,7 @@ npm test           # yedi krebin her yığını düz bir aramayla karşılaştı
 npm run lint
 npm run build      # dist/ içine üretim derlemesi
 npm run census     # src/data/census.json dosyasını yeniden üretir (yaklaşık bir dakika)
+npm run growth     # src/data/growth.json: 1'den 20 krebe en az çevirme (birkaç saniye)
 npm run measure    # yukarıda geçen sayılar
 npm run capture    # görselleri yeniden kaydeder (Chrome ve ffmpeg gerekir)
 ```

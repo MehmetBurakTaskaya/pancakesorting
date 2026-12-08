@@ -256,6 +256,7 @@ try {
     console.log(file);
   };
   await still('light', '', '#census', 'census-light.png');
+  await still('light', '', '#growth', 'growth-light.png');
   await still('dark', '', '#bounds', 'bounds-dark.png');
   await still('dark', '?stack=-3,1,-2,4,-6,5&burnt=1', '#stage', 'burnt-dark.png', async (page) => {
     await page.keyboard.press('2');

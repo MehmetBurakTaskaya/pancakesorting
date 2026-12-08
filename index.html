@@ -225,6 +225,24 @@
         </div>
       </section>
 
+      <section class="panel growth" id="growth" aria-labelledby="growth-title">
+        <div class="panel-head">
+          <h2 id="growth-title">More pancakes, more flips</h2>
+          <p>
+            How the fewest flips grow as the stack gets taller, from one pancake to twenty. The band
+            holds the middle 80% of stacks, the line is the average, and the red dots are the worst
+            stack of each size. Up to ten pancakes every stack is counted; from eleven on, 2,000
+            random stacks of each size are solved exactly. The dotted line is one flip per pancake.
+          </p>
+        </div>
+        <canvas
+          id="growth-canvas"
+          role="img"
+          aria-label="Fewest flips needed against the number of pancakes, from 1 to 20: the average and the middle 80% of stacks grow by about one flip per pancake, the worst stack a little faster"
+        ></canvas>
+        <p class="chart-note" id="growth-note"></p>
+      </section>
+
       <section class="panel bounds" id="bounds" aria-labelledby="bounds-title">
         <div class="panel-head">
           <h2 id="bounds-title">A hundred pancakes: nobody knows</h2>
