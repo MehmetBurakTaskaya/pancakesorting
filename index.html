@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pancake sorting: how many flips does it take to sort a stack of pancakes?</title>
+    <meta
+      name="description"
+      content="Sort a stack of pancakes with one spatula: slide it under any pancake and turn over everything above it. The fewest flips are worked out as you play, three methods race on the same stack, every stack of up to ten pancakes is counted, and the chart of bounds shows why nobody knows the answer for a hundred."
+    />
+    <meta name="author" content="Mehmet Burak Taşkaya" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content="How many flips does it take to sort a stack of pancakes?" />
+    <meta
+      property="og:description"
+      content="Ten pancakes never need more than eleven flips. For twenty, nobody knows. Flip them yourself, race three methods, and see every stack of ten counted."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://mehmetburaktaskaya.github.io/pancakesorting/social-preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>
+      // Decided before the first paint, so a dark-mode visitor is not shown a white page first.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#stage">Skip to the stack</a>
+
+    <header class="masthead">
+      <div class="masthead-text">
+        <h1>How many flips does it take to sort a stack of pancakes?</h1>
+        <p class="deck">
+          One spatula. Slide it under any pancake and turn over everything above it; you cannot lift
+          a single pancake out. Ten pancakes never need more than eleven flips. For twenty, nobody
+          knows.
+        </p>
+      </div>
+      <button class="quiet" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <span id="theme-label">Dark</span>
+      </button>
+    </header>
+
+    <main class="layout">
+      <section class="stage" id="stage" aria-label="The stack">
+        <div class="transport">
+          <button class="primary" id="new-stack" type="button" aria-keyshortcuts="N">
+            New stack
+          </button>
+          <button id="undo" type="button" aria-keyshortcuts="U">Undo</button>
+          <button id="hint" type="button" aria-keyshortcuts="H">Hint</button>
+          <button id="show-me" type="button" aria-keyshortcuts="Space">Show me</button>
+          <button id="restart" type="button" aria-keyshortcuts="R">Start over</button>
+          <div class="stepper" role="group" aria-label="Number of pancakes">
+            <button id="fewer" type="button" aria-label="Fewer pancakes" aria-keyshortcuts="[">
+              −
+            </button>
+            <output id="size" aria-live="polite"></output>
+            <button id="more" type="button" aria-label="More pancakes" aria-keyshortcuts="]">
+              +
+            </button>
+          </div>
+          <button id="burnt" type="button" aria-pressed="false" aria-keyshortcuts="B">
+            Burnt pancakes
+          </button>
+          <button id="gaps" type="button" aria-pressed="true" aria-keyshortcuts="G">Gaps</button>
+          <div class="seed">
+            <label for="seed">Stack no.</label>
+            <input id="seed" type="number" min="0" max="999999" step="1" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="table">
+          <dl class="tally" aria-live="polite">
+            <div class="tally-flips">
+              <dt>Flips</dt>
+              <dd>
+                <span id="flips">0</span><span class="marks" id="marks" aria-hidden="true"></span>
+              </dd>
+            </div>
+            <div>
+              <dt>Still to go</dt>
+              <dd id="to-go">–</dd>
+            </div>
+            <div>
+              <dt>Fewest possible</dt>
+              <dd>
+                <span id="best">–</span>
+                <button class="quiet tiny" id="reveal" type="button">Show</button>
+              </dd>
+            </div>
+            <div>
+              <dt>Simple method</dt>
+              <dd id="simple">–</dd>
+            </div>
+          </dl>
+          <div class="pan">
+            <canvas id="stack-canvas" role="img" aria-label="The stack"></canvas>
+            <p class="visually-hidden" id="stack-text" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="verdict" id="verdict" aria-live="polite">
+          <p class="verdict-line" id="verdict-line"></p>
+          <p class="verdict-detail" id="verdict-detail"></p>
+        </div>
+
+        <div class="tries" aria-label="Stacks to try">
+          <span class="tries-label">Try</span>
+          <button type="button" data-preset="ten">A random stack of ten</button>
+          <button type="button" data-preset="hardest">One of the hardest stacks of ten</button>
+          <button type="button" data-preset="burnt">Six burnt pancakes, burnt side up</button>
+          <button type="button" data-preset="twenty">Twenty pancakes</button>
+        </div>
+
+        <div class="actions">
+          <button id="copy-link" type="button">Copy link to this stack</button>
+          <button id="shortcuts-open" type="button" aria-keyshortcuts="?">
+            Keyboard shortcuts
+          </button>
+        </div>
+
+        <div class="legend" aria-label="Legend">
+          <ul>
+            <li>
+              <svg viewBox="0 0 34 14" aria-hidden="true">
+                <rect x="1" y="5" width="22" height="3" rx="1.5" fill="var(--spatula)" />
+                <rect x="22" y="4" width="11" height="5" rx="2" fill="var(--spatula-edge)" />
+              </svg>
+              <span>Point at a pancake and the spatula goes under it</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 8h12" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              <span>Gap: two neighbours that do not belong together</span>
+            </li>
+            <li class="burnt-only">
+              <svg viewBox="0 0 26 14" aria-hidden="true">
+                <ellipse cx="13" cy="5" rx="11" ry="4" fill="var(--burnt)" />
+                <path d="M2 5v4a11 4 0 0 0 22 0V5" fill="var(--cake-side)" />
+              </svg>
+              <span>Burnt side up; it has to end up underneath</span>
+            </li>
+          </ul>
+          <p>
+            Click a pancake, or press its number counted from the top (1 to 9, and 0 for the tenth),
+            to put the spatula under it and turn that pancake and everything above it over in one
+            go. The stack is sorted when the smallest pancake is on top and each one lies on the
+            next larger, down to the largest on the plate. One flip changes only the pair of
+            pancakes on either side of the spatula, so it can close at most one gap: the number of
+            gaps is a promise that you need at least that many more flips.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel race" id="race" aria-labelledby="race-title">
+        <div class="panel-head">
+          <h2 id="race-title">Three ways to flip the same stack</h2>
+          <p>
+            The stack above, as it was before your first flip, handed to three methods at once. The
+            first is the one everybody finds: bring the largest pancake that is out of place to the
+            top, then flip it down to where it belongs. The second closes a gap whenever one flip
+            can. The third is a search that tries sequences of flips in order of length and stops at
+            the first one that works.
+          </p>
+        </div>
+        <div class="panel-controls">
+          <button class="primary" id="race-play" type="button" aria-keyshortcuts="P">Race</button>
+          <button id="race-step" type="button">One flip each</button>
+          <button id="race-reset" type="button">Back to the start</button>
+          <p id="race-status" role="status"></p>
+        </div>
+        <div class="trio" id="race-grid"></div>
+        <div class="averages">
+          <p class="chart-caption" id="averages-caption"></p>
+          <canvas
+            id="averages-canvas"
+            role="img"
+            aria-label="Average number of flips each method needs, against the number of pancakes"
+          ></canvas>
+          <p class="chart-note" id="averages-note"></p>
+        </div>
+      </section>
+
+      <section class="panel census" id="census" aria-labelledby="census-title">
+        <div class="panel-head">
+          <h2 id="census-title">Every stack, counted</h2>
+          <p>
+            Ten pancakes can be stacked in 3,628,800 orders. Start from the sorted stack and make
+            every possible flip, then every possible flip from each of those, and so on: each stack
+            turns up first after exactly as many flips as it needs. The last ones to turn up are the
+            hardest, and how many flips they need is called the pancake number.
+          </p>
+        </div>
+        <div class="panel-controls">
+          <div class="stepper" role="group" aria-label="Pancakes in the census">
+            <button id="census-fewer" type="button" aria-label="Fewer pancakes">−</button>
+            <output id="census-size"></output>
+            <button id="census-more" type="button" aria-label="More pancakes">+</button>
+          </div>
+          <p id="census-mode"></p>
+        </div>
+        <div class="census-grid">
+          <dl class="readout" id="census-readout"></dl>
+          <div class="census-chart">
+            <p class="chart-caption" id="census-caption"></p>
+            <canvas id="census-canvas" role="img"></canvas>
+            <p class="chart-note" id="census-note"></p>
+          </div>
+        </div>
+        <div class="hardest">
+          <h3 id="hardest-title"></h3>
+          <ul id="hardest-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel bounds" id="bounds" aria-labelledby="bounds-title">
+        <div class="panel-head">
+          <h2 id="bounds-title">A hundred pancakes: nobody knows</h2>
+          <p>
+            Counting every stack stops working quickly: twenty pancakes can be stacked in about 2.4
+            billion billion orders. Beyond nineteen pancakes the most flips a stack can need is not
+            known. What is known are bounds: a method that always finishes within so many flips, and
+            a family of stacks that provably needs at least so many.
+          </p>
+        </div>
+        <div class="panel-controls">
+          <label class="slider" for="bounds-n">
+            <span>Pancakes</span>
+            <input id="bounds-n" type="range" min="1" max="100" step="1" value="100" />
+            <output id="bounds-n-value">100</output>
+          </label>
+        </div>
+        <p class="bounds-line" id="bounds-line" aria-live="polite"></p>
+        <canvas
+          id="bounds-canvas"
+          role="img"
+          aria-label="Known pancake numbers up to 19 pancakes and the best known upper and lower bounds up to 100"
+        ></canvas>
+        <p class="chart-note" id="bounds-note"></p>
+      </section>
+
+      <section class="panel how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <div class="prose">
+          <div>
+            <h3>The rules</h3>
+            <p>
+              A stack of <var>n</var> pancakes, all of different sizes, is a list of the numbers 1
+              to <var>n</var> read from the top. A flip of <var>k</var> reverses the first
+              <var>k</var> of them:
+            </p>
+            <p class="equation">
+              (<var>p</var><sub>1</sub>, …, <var>p</var><sub>k</sub>, <var>p</var><sub>k+1</sub>, …)
+              → (<var>p</var><sub>k</sub>, …, <var>p</var><sub>1</sub>, <var>p</var><sub>k+1</sub>,
+              …)
+            </p>
+            <p>
+              The question is how few flips a given stack needs, and how many the worst stack of
+              <var>n</var> needs. That second number is the pancake number
+              <var>P</var>(<var>n</var>).
+            </p>
+            <h3>Why the gaps are a lower bound</h3>
+            <p>
+              Put the plate under the stack as pancake <var>n</var> + 1 and call two neighbours a
+              gap when their sizes differ by more than one. The sorted stack has no gaps. A flip of
+              <var>k</var> reverses the block above the spatula, and inside that block every pair of
+              neighbours stays a pair; the only pair that changes is the one at the spatula. So a
+              flip closes at most one gap, and a stack with <var>g</var> gaps needs at least
+              <var>g</var> flips. The bound is usually exact or close: the census shows how close.
+            </p>
+            <h3>Why the simple method needs at most 2<var>n</var> − 3</h3>
+            <p>
+              Each pancake, largest first, takes one flip to bring it to the top and one to send it
+              down to its place, and once there it is never touched again. When only two pancakes
+              are left, one flip is enough. So 2(<var>n</var> − 2) + 1 = 2<var>n</var> − 3.
+            </p>
+            <h3>The fewest flips</h3>
+            <p>
+              Finding the fewest flips for a given stack is NP-hard, so there is no known fast
+              method for large stacks. For the stacks here a search does it: iterative-deepening A*,
+              which tries all sequences up to a length and raises the length one at a time, and
+              skips any sequence that cannot finish in time because more gaps are left than flips.
+              Gap counts are so close to the truth that a stack of twenty usually takes a few
+              hundred or a few thousand positions. It runs in a background thread; if it ever runs
+              past fifty million positions it stops and says what it has proved.
+            </p>
+            <h3>Every stack</h3>
+            <p>
+              The census is a breadth-first search from the sorted stack over all
+              <var>n</var>! stacks (all 2<sup><var>n</var></sup
+              ><var>n</var>! for burnt pancakes). A flip undoes itself, so the number of flips from
+              the sorted stack to a stack is the number that stack needs to be sorted. It was run
+              once, by <code>npm run census</code>, and the page reads the table.
+            </p>
+          </div>
+          <div>
+            <h3>Burnt pancakes</h3>
+            <p>
+              In the burnt version every pancake has a burnt side, and a flip turns each pancake in
+              the block upside down as well as reversing the order. The stack is sorted when the
+              sizes are in order and every burnt side faces down. Here a neighbour pair only counts
+              as closed if it would stay together in the sorted stack, the right way up. The worst
+              stacks need more flips: 15 for eight burnt pancakes, against 9 for eight unburnt ones,
+              and the hardest of all for six, seven and eight is the sorted stack with every burnt
+              side up.
+            </p>
+            <h3>The same move in a chromosome</h3>
+            <p>
+              A flip is a prefix reversal, and burnt pancakes are signed permutations, the model
+              biologists use for genomes that rearrange by inversion: a stretch of chromosome is cut
+              out, turned around and put back, which reverses the order of the genes in it and moves
+              each to the other strand. In a genome the inverted stretch can be anywhere, not only
+              at one end. With signs, that version can be solved exactly in polynomial time
+              (Hannenhalli and Pevzner, 1999); without them it is NP-hard (Caprara, 1997), and so is
+              the unburnt pancake problem.
+            </p>
+            <h3>Where this comes from</h3>
+            <p>
+              The puzzle was posed in 1975 in the <cite>American Mathematical Monthly</cite> by
+              “Harry Dweighter” (harried waiter), a pen name of the geometer Jacob E. Goodman. The
+              first paper on it, <cite>Bounds for sorting by prefix reversal</cite>, appeared in
+              1979; its authors were Christos Papadimitriou and William H. Gates, who had started
+              Microsoft four years earlier. It gave the upper bound (5<var>n</var> + 5)/3 and
+              introduced the burnt version. Better bounds came in 1997 (Heydari and Sudborough,
+              15<var>n</var>/14 from below) and 2009 (Chitturi and others, 18<var>n</var>/11 from
+              above). The pancake numbers are known up to 19; the last two were settled by Cibulka
+              in 2011. Finding the fewest flips for a given stack was shown to be NP-hard by
+              Bulteau, Fertin and Rusu in 2015.
+            </p>
+            <h3>What this leaves out</h3>
+            <ul>
+              <li>
+                The greedy method in the race is a plain version of the idea behind the clever
+                algorithms, not one of them; it carries no guarantee.
+              </li>
+              <li>
+                The census stops at ten pancakes (eight burnt). Past that the table would take
+                gigabytes; the hardest stacks of up to nineteen were found with far more specialised
+                searches.
+              </li>
+              <li>
+                The averages under the race come from random stacks drawn in the page, so they move
+                a little as more stacks come in.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>
+        Made by
+        <a href="https://github.com/MehmetBurakTaskaya" rel="author">Mehmet Burak Taşkaya</a>, as
+        one of a few small simulations that each look at a single question.
+        <a href="https://github.com/MehmetBurakTaskaya/pancakesorting">Source on GitHub</a>, MIT
+        licensed.
+      </p>
+    </footer>
+
+    <dialog id="shortcuts" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <dl>
+        <div>
+          <dt><kbd>1</kbd> … <kbd>9</kbd> <kbd>0</kbd></dt>
+          <dd>Flip that many pancakes from the top</dd>
+        </div>
+        <div>
+          <dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt>
+          <dd>Move the spatula, then flip</dd>
+        </div>
+        <div>
+          <dt><kbd>U</kbd></dt>
+          <dd>Undo the last flip</dd>
+        </div>
+        <div>
+          <dt><kbd>H</kbd></dt>
+          <dd>Hint: where the next flip of a shortest solution goes</dd>
+        </div>
+        <div>
+          <dt><kbd>Space</kbd></dt>
+          <dd>Show me: play a shortest solution from here</dd>
+        </div>
+        <div>
+          <dt><kbd>R</kbd></dt>
+          <dd>Start this stack over</dd>
+        </div>
+        <div>
+          <dt><kbd>N</kbd></dt>
+          <dd>New stack</dd>
+        </div>
+        <div>
+          <dt><kbd>[</kbd> <kbd>]</kbd></dt>
+          <dd>Fewer or more pancakes</dd>
+        </div>
+        <div>
+          <dt><kbd>B</kbd></dt>
+          <dd>Burnt pancakes on or off</dd>
+        </div>
+        <div>
+          <dt><kbd>G</kbd></dt>
+          <dd>Show or hide the gaps</dd>
+        </div>
+        <div>
+          <dt><kbd>P</kbd></dt>
+          <dd>Start or pause the race</dd>
+        </div>
+        <div>
+          <dt><kbd>T</kbd></dt>
+          <dd>Light or dark theme</dd>
+        </div>
+        <div>
+          <dt><kbd>?</kbd></dt>
+          <dd>This list</dd>
+        </div>
+      </dl>
+      <form method="dialog">
+        <button class="primary" type="submit">Close</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

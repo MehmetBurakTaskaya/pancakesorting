@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="side" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#c48838"/><stop offset="0.28" stop-color="#e6b266"/>
+      <stop offset="0.62" stop-color="#e6b266"/><stop offset="1" stop-color="#c48838"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="#0c1018" />
+  <g font-family="'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif">
+    <text x="72" y="124" font-size="58" font-weight="800" letter-spacing="-2" fill="#efe8dc">How many flips</text>
+    <text x="72" y="188" font-size="58" font-weight="800" letter-spacing="-2" fill="#efe8dc">does it take to sort</text>
+    <text x="72" y="252" font-size="58" font-weight="800" letter-spacing="-2" fill="#efe8dc">a stack of pancakes?</text>
+    <text x="72" y="336" font-size="27" font-weight="600" fill="#a89f92">One spatula, turn over everything above it.</text>
+    <text x="72" y="374" font-size="27" font-weight="600" fill="#a89f92">Ten pancakes never need more than 11 flips;</text>
+    <text x="72" y="412" font-size="27" font-weight="600" fill="#a89f92">this stack needs 10, the simple method 17.</text>
+    <text x="72" y="484" font-size="36" font-weight="800" fill="#ff9a5a">Twenty pancakes: nobody knows.</text>
+    <text x="72" y="584" font-size="22" font-weight="600" fill="#a89f92">Pancake sorting · mehmetburaktaskaya.github.io/pancakesorting</text>
+    
+    <ellipse cx="990" cy="527.5" rx="228.8" ry="25.5" fill="#8a94a2" fill-opacity="0.35"/>
+    <ellipse cx="990" cy="513.5" rx="228.8" ry="25.5" fill="#dfe3e9" stroke="#8a94a2" stroke-width="1.5"/>
+    <ellipse cx="990" cy="511.5" rx="183.0" ry="17.3" fill="none" stroke="#8a94a2" stroke-opacity="0.6" stroke-width="1.5"/>
+    <path d="M925.8 480.0V505.6A64.2 14.4 0 0 0 1054.2 505.6V480.0Z" fill="url(#side)" stroke="#6e4416" stroke-width="2"/>
+    <ellipse cx="990" cy="480.0" rx="64.2" ry="14.4" fill="#f4d394" stroke="#6e4416" stroke-width="2"/>
+    <text x="990" y="515.2" font-size="22" font-weight="700" text-anchor="middle" fill="#4a2c0e">2</text>
+    <path d="M899.3 440.0V465.6A90.7 14.4 0 0 0 1080.7 465.6V440.0Z" fill="url(#side)" stroke="#6e4416" stroke-width="2"/>
+    <ellipse cx="990" cy="440.0" rx="90.7" ry="14.4" fill="#f4d394" stroke="#6e4416" stroke-width="2"/>
+    <text x="990" y="475.2" font-size="22" font-weight="700" text-anchor="middle" fill="#4a2c0e">4</text>
+    <path d="M939.0 400.0V425.6A51.0 14.4 0 0 0 1041.0 425.6V400.0Z" fill="url(#side)" stroke="#6e4416" stroke-width="2"/>
+    <ellipse cx="990" cy="400.0" rx="51.0" ry="14.4" fill="#f4d394" stroke="#6e4416" stroke-width="2"/>
+    <text x="990" y="435.2" font-size="22" font-weight="700" text-anchor="middle" fill="#4a2c0e">1</text>
+    <path d="M833.2 360.0V385.6A156.8 14.4 0 0 0 1146.8 385.6V360.0Z" fill="url(#side)" stroke="#6e4416" stroke-width="2"/>
+    <ellipse cx="990" cy="360.0" rx="156.8" ry="14.4" fill="#f4d394" stroke="#6e4416" stroke-width="2"/>
+    <text x="990" y="395.2" font-size="22" font-weight="700" text-anchor="middle" fill="#4a2c0e">9</text>
+    <path d="M859.7 320.0V345.6A130.3 14.4 0 0 0 1120.3 345.6V320.0Z" fill="url(#side)" stroke="#6e4416" stroke-width="2"/>
+    <ellipse cx="990" cy="320.0" rx="130.3" ry="14.4" fill="#f4d394" stroke="#6e4416" stroke-width="2"/>
+    <text x="990" y="355.2" font-size="22" font-weight="700" text-anchor="middle" fill="#4a2c0e">7</text>
+    <path d="M872.9 280.0V305.6A117.1 14.4 0 0 0 1107.1 305.6V280.0Z" fill="url(#side)" stroke="#6e4416" stroke-width="2"/>
+    <ellipse cx="990" cy="280.0" rx="117.1" ry="14.4" fill="#f4d394" stroke="#6e4416" stroke-width="2"/>
+    <text x="990" y="315.2" font-size="22" font-weight="700" text-anchor="middle" fill="#4a2c0e">6</text>
+    <path d="M820.0 240.0V265.6A170.0 14.4 0 0 0 1160.0 265.6V240.0Z" fill="url(#side)" stroke="#6e4416" stroke-width="2"/>
+    <ellipse cx="990" cy="240.0" rx="170.0" ry="14.4" fill="#f4d394" stroke="#6e4416" stroke-width="2"/>
+    <text x="990" y="275.2" font-size="22" font-weight="700" text-anchor="middle" fill="#4a2c0e">10</text>
+    <path d="M965.1 236.2L1112.1 235.2V243.2L965.1 242.2Z" fill="#bcc4ce" stroke="#6b7480"/>
+    <rect x="1122.1" y="228.2" width="137.9" height="11" rx="5.5" fill="#6b7480"/>
+    <path d="M912.6 200.0V225.6A77.4 14.4 0 0 0 1067.4 225.6V200.0Z" fill="url(#side)" stroke="#6e4416" stroke-width="2"/>
+    <ellipse cx="990" cy="200.0" rx="77.4" ry="14.4" fill="#f4d394" stroke="#6e4416" stroke-width="2"/>
+    <text x="990" y="235.2" font-size="22" font-weight="700" text-anchor="middle" fill="#4a2c0e">3</text>
+    <path d="M886.1 160.0V185.6A103.9 14.4 0 0 0 1093.9 185.6V160.0Z" fill="url(#side)" stroke="#6e4416" stroke-width="2"/>
+    <ellipse cx="990" cy="160.0" rx="103.9" ry="14.4" fill="#f4d394" stroke="#6e4416" stroke-width="2"/>
+    <text x="990" y="195.2" font-size="22" font-weight="700" text-anchor="middle" fill="#4a2c0e">5</text>
+    <path d="M846.4 120.0V145.6A143.6 14.4 0 0 0 1133.6 145.6V120.0Z" fill="url(#side)" stroke="#6e4416" stroke-width="2"/>
+    <ellipse cx="990" cy="120.0" rx="143.6" ry="14.4" fill="#f4d394" stroke="#6e4416" stroke-width="2"/>
+    <text x="990" y="155.2" font-size="22" font-weight="700" text-anchor="middle" fill="#4a2c0e">8</text>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+dist
+node_modules
+docs/media
+package-lock.json
+src/data
+# Kept in the double-quoted form the citation notice uses everywhere.
+CITATION.cff

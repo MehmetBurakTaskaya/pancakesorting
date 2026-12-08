@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Pancake sorting: how many flips does it take to sort a stack of pancakes?"
+message: "If you use this work, please cite this repository."
+type: software
+authors:
+  - family-names: Taşkaya
+    given-names: Mehmet Burak
+    orcid: "https://orcid.org/0009-0002-0178-5199"
+repository-code: "https://github.com/MehmetBurakTaskaya/pancakesorting"
+url: "https://mehmetburaktaskaya.github.io/pancakesorting/"
+license: MIT
+date-released: 2026-12-08
